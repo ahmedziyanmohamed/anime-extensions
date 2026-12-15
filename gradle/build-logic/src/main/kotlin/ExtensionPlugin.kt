@@ -1,5 +1,6 @@
 import com.android.build.api.artifact.ScopedArtifact
 import com.android.build.api.artifact.SingleArtifact
+import com.android.build.api.attributes.BuildTypeAttr
 import com.android.build.api.dsl.ApplicationExtension
 import com.android.build.api.variant.ApplicationAndroidComponentsExtension
 import com.android.build.api.variant.ScopedArtifacts
@@ -196,6 +197,10 @@ class ExtensionPlugin : Plugin<Project> {
             isCanBeConsumed = false
             isCanBeResolved = true
             extendsFrom(configurations.getByName("compileOnly"))
+            attributes.attribute(
+                BuildTypeAttr.ATTRIBUTE,
+                project.objects.named(BuildTypeAttr::class.java, "release"),
+            )
         }
 
         val signingConfig = extensions.getByType(ApplicationExtension::class.java).signingConfigs
@@ -257,7 +262,7 @@ class ExtensionPlugin : Plugin<Project> {
                         keyAlias.set(signingConfig.keyAlias.orEmpty())
                         keyPassword.set(signingConfig.keyPassword.orEmpty())
                         minSdkVersion.set(kei.versions.android.sdk.min.map { it.toInt() })
-                        val jarName = versionNameProvider.map { "tachiyomi-$applicationIdSuffix-v$it.jar" }
+                        val jarName = versionNameProvider.map { "aniyomi-$applicationIdSuffix-v$it.jar" }
                         outputJar.set(layout.buildDirectory.file(jarName.map { "outputs/jar/${variant.name}/$it" }))
                     }
 
