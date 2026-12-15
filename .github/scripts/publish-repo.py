@@ -35,9 +35,9 @@ REPO_APK_DIR.mkdir(parents=True, exist_ok=True)
 REPO_JAR_DIR.mkdir(parents=True, exist_ok=True)
 REPO_ICON_DIR.mkdir(parents=True, exist_ok=True)
 
-APK_BASE_URL = "https://cdn.jsdelivr.net/gh/yuzono/anime-repo@repo/apk"
-JAR_BASE_URL = "https://cdn.jsdelivr.net/gh/yuzono/anime-repo@repo/jar"
-ICON_BASE_URL = "https://cdn.jsdelivr.net/gh/yuzono/anime-repo@repo/icon"
+APK_BASE_URL = "https://cdn.jsdelivr.net/gh/ahmedziyanmohamed/anime-repo@repo/apk"
+JAR_BASE_URL = "https://cdn.jsdelivr.net/gh/ahmedziyanmohamed/anime-repo@repo/jar"
+ICON_BASE_URL = "https://cdn.jsdelivr.net/gh/ahmedziyanmohamed/anime-repo@repo/icon"
 
 to_delete: list[str] = json.loads(sys.argv[1])
 # Every extension was rebuilt from scratch: the build output is the source of truth, so
